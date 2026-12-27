@@ -1,0 +1,31 @@
+node_modules/
+dist/
+.env
+.env.local
+server/data/*.sqlite
+server/data/*.sqlite-wal
+server/data/*.sqlite-shm
+server/private_storage/*
+!server/private_storage/.gitkeep
+*.log
+.DS_Store
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+*-wal
+*-shm
+
+# Private uploaded files
+server/private_storage/*
+!server/private_storage/.gitkeep
+
+# Dependencies and builds
+node_modules/
+dist/
