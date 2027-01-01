@@ -1,6 +1,20 @@
+
 # FindMyFamily — Missing & Found Person Assistance Platform
 
 A privacy-first, full-stack Missing and Found Person Assistance Platform built for India, designed around **role-based access control**, **encrypted photo & PII storage**, **Google Maps integration (with OpenStreetMap fallback)**, **human-in-the-loop AI-assisted similarity matching**, and full **Hindi / English** bilingual support.
+
+---
+
+## 🎥 Application Demo
+
+Watch the demonstration of FindMyFamily to explore its interface, features, and user workflows.
+
+**Video Demo:**  
+"C:\Users\Sakshi\Videos\Screen Recordings\Screen Recording 2027-01-01 075221.mp4"
+
+*The video demonstrates the application interface and its main features.*
+
+---
 
 > **Important Legal & Safety Notice**  
 > FindMyFamily never publicly exposes children's photos, names, phone numbers, or home addresses. AI-assisted photo similarity scores are **advisory suggestions only** — they never confirm identity or authorize releasing a child. In immediate emergencies, always contact **Police (112)** and **Childline India (1098)**.
@@ -31,7 +45,7 @@ A privacy-first, full-stack Missing and Found Person Assistance Platform built f
 
 ## Architecture & Directory Structure
 
-```
+```text
 findmyfamily/
 ├── .env.example              # Environment template (secrets, Maps, AI, SMTP)
 ├── server/
@@ -66,31 +80,39 @@ findmyfamily/
 - npm 10+
 
 ### 1. Install Dependencies
+
 ```bash
 cd findmyfamily/server && npm install
 cd ../client && npm install
 ```
 
 *(On npm 12+, if native build scripts are blocked for `better-sqlite3`, `sharp`, or `esbuild`, approve and rebuild them:)*
+
 ```bash
 cd findmyfamily/server && npm install-scripts approve better-sqlite3 sharp && npm rebuild better-sqlite3 sharp
 cd ../client && npm install-scripts approve esbuild && npm rebuild esbuild
 ```
 
 ### 2. Configure Environment
+
 Copy `.env.example` to `findmyfamily/.env` (or `server/.env` and `client/.env`):
+
 ```bash
 cp .env.example .env
 ```
+
 - Generate strong production keys:
+
   ```bash
   node -e "console.log('JWT_SECRET=' + require('crypto').randomBytes(48).toString('hex'))"
   node -e "console.log('STORAGE_ENCRYPTION_KEY=' + require('crypto').randomBytes(32).toString('hex'))"
   ```
+
 - **In development**, if `JWT_SECRET` or `STORAGE_ENCRYPTION_KEY` are omitted, `server/src/config.js` auto-generates and persists them into `server/.env` (`0600` mode).
 - **In production (`NODE_ENV=production`)**, startup aborts unless both secrets are explicitly provided.
 
 ### 3. Build Frontend & Run Server
+
 ```bash
 # Build React production bundle (served automatically by Express on port 4000)
 cd findmyfamily/client && npm run build
@@ -98,10 +120,13 @@ cd findmyfamily/client && npm run build
 # Start Express API + static SPA
 cd ../server && npm start
 ```
+
 Or run separately in development mode:
+
 ```bash
 # Terminal 1
 cd findmyfamily/server && npm run dev
+
 # Terminal 2
 cd findmyfamily/client && npm run dev   # http://localhost:5173 (proxies /api to :4000)
 ```
@@ -123,6 +148,8 @@ cd findmyfamily/client && npm run dev   # http://localhost:5173 (proxies /api to
 
 Created automatically when `ENABLE_DEMO_SEED=true` (disable in production!). Demo report images are abstract generated silhouettes — **zero real children's photos or real personal data**.
 
+**Important:** These are local demonstration credentials only. Never reuse them in a deployed or production environment.
+
 | Role | Email | Password |
 |---|---|---|
 | Admin Verification Desk | `admin@findmyfamily.in` | `AdminPass@2026` |
@@ -137,9 +164,11 @@ Sample public tracking codes: `FMF-M-2026-DL104A` (Active Missing), `FMF-M-2026-
 ## Automated Verification Suite
 
 With the server running on `http://localhost:4000`:
+
 ```bash
 cd findmyfamily/server && npm run test:security
 ```
+
 Verifies:
 - Public aggregate stats & tracking codes expose zero PII
 - Direct `/uploads`, `/private_storage`, and `/data` paths return `403`
